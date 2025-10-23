@@ -1,0 +1,652 @@
+/* ========================== */
+/* 0. BASE & TYPOGRAPHY       */
+/* ========================== */
+:root {
+    --color-primary: #1C335C;        /* Biru gelap dari desain Figma */
+    --color-text-dark: #2F3642;      /* Warna teks utama gelap */
+    --color-text-light: #6C757D;     /* Warna teks sekunder/grey */
+    --color-background-light: #F8F8F8; /* Latar belakang terang, sedikit off-white */
+    --color-white: #ffffff;
+    --color-red-accent: #E84C3D;     /* Warna merah untuk aksen (misal di navigation) */
+    --color-border: #E0E0E0;         /* Warna border elemen */
+
+    --font-family-body: 'Poppins', sans-serif; /* Menggunakan Poppins */
+    --font-family-heading: 'Roboto', sans-serif; /* Opsional, jika ada font heading berbeda */
+
+    --spacing-xs: 8px;
+    --spacing-sm: 16px;
+    --spacing-md: 24px;
+    --spacing-lg: 48px;
+    --spacing-xl: 80px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-family-body);
+    color: var(--color-text-dark);
+    background-color: var(--color-background-light);
+    line-height: 1.6;
+    font-size: 16px;
+}
+
+a {
+    text-decoration: none;
+    color: var(--color-primary);
+    transition: color 0.2s ease-in-out;
+}
+
+a:hover {
+    color: var(--color-red-accent);
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-family-heading); /* Jika ingin font heading berbeda */
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: var(--spacing-sm);
+    color: var(--color-text-dark);
+}
+
+h1 { font-size: 2.5rem; }
+h2 { font-size: 2rem; }
+h3 { font-size: 1.5rem; }
+
+p {
+    margin-bottom: var(--spacing-sm);
+    color: var(--color-text-dark);
+}
+
+main {
+    padding: var(--spacing-lg) 0; /* Padding vertikal lebih besar */
+    max-width: 900px; /* Lebar konten utama sesuai Figma */
+    margin: 0 auto;
+    background-color: var(--color-white); /* Konten utama di atas background light */
+    box-shadow: 0 0 20px rgba(0,0,0,0.05); /* Sedikit shadow */
+    min-height: calc(100vh - 120px); /* Memastikan main area cukup tinggi */
+}
+
+section {
+    padding: var(--spacing-md) var(--spacing-lg); /* Padding di dalam section */
+    margin-bottom: 0; /* Atur margin section secara spesifik jika perlu */
+}
+
+/* ========================== */
+/* 1. HEADER & NAVIGATION     */
+/* ========================== */
+.main-header {
+    background-color: var(--color-white);
+    padding: var(--spacing-md) 0; /* Padding vertikal saja */
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05); /* Shadow ringan di header */
+}
+
+.navbar {
+    display: flex;
+    justify-content: flex-end; /* Navigasi ke kanan */
+    align-items: center;
+    max-width: 900px; /* Sesuai lebar konten utama */
+    margin: 0 auto;
+    padding: 0 var(--spacing-md); /* Padding horizontal agar tidak terlalu mepet */
+}
+
+/* Logo tidak ada di Figma, jadi navbar hanya berisi link */
+.logo { display: none; } 
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: var(--spacing-md);
+    align-items: center;
+}
+
+.nav-links a {
+    color: var(--color-text-light); /* Warna teks link default */
+    font-weight: 500;
+    padding: 5px 0; /* Hanya padding vertikal */
+    transition: color 0.2s ease-in-out;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--color-red-accent); /* Aksen merah saat hover/active */
+    text-decoration: none;
+}
+
+.menu-toggle {
+    display: none; /* Sembunyikan di desktop */
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+/* ========================== */
+/* 2. FOOTER                  */
+/* ========================== */
+.main-footer {
+    background-color: var(--color-white); /* Latar belakang footer putih */
+    padding: var(--spacing-md) var(--spacing-lg);
+    text-align: center;
+    border-top: 1px solid var(--color-border);
+}
+
+.footer-content {
+    max-width: 900px; /* Sesuai lebar konten utama */
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column; /* Stack vertically in footer */
+    align-items: center;
+    gap: var(--spacing-sm);
+}
+
+.footer-content p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--color-text-light);
+}
+
+.social-links {
+    display: flex;
+    gap: var(--spacing-sm);
+    font-size: 1.2rem; /* Ukuran ikon sosial */
+}
+
+.social-links a {
+    color: var(--color-text-light); /* Warna ikon default */
+}
+
+.social-links a:hover {
+    color: var(--color-primary); /* Warna ikon saat hover */
+}
+
+
+/* ========================== */
+/* 3. BUTTONS (Utility)       */
+/* ========================== */
+.btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 2px; /* Border radius lebih kecil */
+    cursor: pointer;
+    font-weight: 600;
+    display: inline-block;
+    text-align: center;
+    transition: all 0.2s ease-in-out;
+    text-decoration: none !important;
+    font-size: 0.9rem;
+}
+
+.btn.primary {
+    background-color: var(--color-red-accent); /* Warna merah dari desain */
+    color: var(--color-white);
+}
+
+.btn.primary:hover {
+    background-color: #C73B30; /* Sedikit lebih gelap saat hover */
+}
+
+.btn.secondary {
+    background-color: transparent;
+    color: var(--color-primary); /* Warna teks tombol sekunder */
+    border: 1px solid var(--color-primary); /* Border tipis */
+    padding: 9px 19px; /* Sesuaikan padding karena ada border */
+}
+
+.btn.secondary:hover {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+}
+
+.full-width-btn {
+    display: block;
+    width: 100%;
+    margin-top: var(--spacing-md);
+}
+
+/* ========================== */
+/* 4. HOMEPAGE SPECIFIC       */
+/* ========================== */
+.hero-section {
+    display: flex; /* Menggunakan flexbox karena Figma terlihat lebih linear */
+    flex-direction: row;
+    align-items: center;
+    gap: var(--spacing-lg);
+    padding: var(--spacing-lg);
+    border-bottom: 1px solid var(--color-border); /* Garis bawah pemisah */
+}
+
+.hero-content {
+    flex: 1; /* Mengambil sisa ruang */
+    text-align: left; /* Teks rata kiri */
+}
+
+.hero-content .greeting {
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--color-text-light);
+    margin-bottom: var(--spacing-xs);
+}
+
+.hero-content h1 {
+    font-size: 2.2rem; /* Lebih kecil dari default h1 */
+    margin-bottom: var(--spacing-sm);
+    color: var(--color-text-dark);
+}
+
+.hero-content p {
+    font-size: 1rem;
+    color: var(--color-text-light);
+    margin-bottom: var(--spacing-md);
+}
+
+.hero-image {
+    width: 150px; /* Ukuran gambar profil */
+    height: 150px;
+    border-radius: 50%;
+    overflow: hidden;
+    flex-shrink: 0; /* Tidak menyusut */
+}
+
+.hero-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Pastikan gambar mengisi area tanpa terdistorsi */
+}
+
+.cta-group {
+    display: flex;
+    gap: var(--spacing-sm);
+    margin-top: var(--spacing-md);
+}
+
+/* Recent Posts (Homepage) */
+.recent-posts-section {
+    padding: var(--spacing-lg);
+    border-bottom: 1px solid var(--color-border);
+}
+.recent-posts-section h2,
+.featured-works-section h2 {
+    font-size: 1.2rem;
+    color: var(--color-text-light);
+    margin-bottom: var(--spacing-md);
+    text-align: left; /* Rata kiri */
+}
+
+.recent-posts-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* 2 kolom */
+    gap: var(--spacing-md);
+}
+
+.post-card {
+    background-color: var(--color-white); /* Kartu putih di atas background light */
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    padding: var(--spacing-sm);
+    display: flex;
+    align-items: flex-start; /* Gambar dan teks rata atas */
+    gap: var(--spacing-sm);
+}
+
+.post-card img {
+    width: 70px; /* Ukuran thumbnail */
+    height: 70px;
+    object-fit: cover;
+    border-radius: 2px;
+    flex-shrink: 0;
+}
+
+.post-card-content {
+    flex: 1;
+}
+
+.post-card-content h3 {
+    font-size: 1rem;
+    margin-bottom: 5px;
+    line-height: 1.3;
+}
+
+.post-card-content .meta {
+    font-size: 0.75rem;
+    color: var(--color-text-light);
+    margin-bottom: var(--spacing-xs);
+}
+
+.post-card-content p {
+    font-size: 0.85rem;
+    color: var(--color-text-light);
+    margin-bottom: 0;
+}
+
+
+/* Featured Works (Homepage) */
+.featured-works-section {
+    padding: var(--spacing-lg);
+}
+
+.featured-works-grid {
+    display: grid;
+    grid-template-columns: 1fr; /* 1 kolom untuk daftar karya */
+    gap: var(--spacing-md);
+}
+
+.featured-work-card {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--spacing-md);
+    background-color: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    padding: var(--spacing-sm);
+}
+
+.featured-work-card img {
+    width: 80px; /* Ukuran thumbnail */
+    height: 80px;
+    object-fit: cover;
+    border-radius: 2px;
+    flex-shrink: 0;
+}
+
+.featured-work-info {
+    flex: 1;
+}
+
+.featured-work-info h3 {
+    font-size: 1.1rem;
+    margin-bottom: 5px;
+}
+
+.featured-work-info .meta {
+    font-size: 0.8rem;
+    color: var(--color-text-light);
+    margin-bottom: 5px;
+}
+
+.featured-work-info p {
+    font-size: 0.85rem;
+    color: var(--color-text-light);
+    margin-bottom: 0;
+}
+
+
+/* ========================== */
+/* 5. WORKS PAGE SPECIFIC     */
+/* ========================== */
+.works-header {
+    padding: var(--spacing-md) var(--spacing-lg);
+    border-bottom: 1px solid var(--color-border);
+    margin-bottom: var(--spacing-lg);
+}
+.works-header h1 {
+    font-size: 2rem;
+    text-align: left;
+}
+
+.works-list {
+    display: grid;
+    grid-template-columns: 1fr; /* 1 kolom seperti desain Figma */
+    gap: var(--spacing-md);
+    padding: 0 var(--spacing-lg);
+}
+
+.works-list-item {
+    display: flex; /* Menggunakan flexbox untuk layout horizontal */
+    align-items: flex-start; /* Gambar dan teks rata atas */
+    gap: var(--spacing-md);
+    padding: var(--spacing-sm) 0;
+    border-bottom: 1px solid var(--color-border);
+}
+.works-list-item:last-child {
+    border-bottom: none; /* Hilangkan border bawah untuk item terakhir */
+}
+
+.works-list-item img {
+    width: 150px; /* Ukuran thumbnail proyek */
+    height: 100px; /* Sesuaikan tinggi */
+    object-fit: cover;
+    border-radius: 4px;
+    flex-shrink: 0;
+}
+
+.works-list-info {
+    flex: 1;
+}
+
+.works-list-info h3 {
+    font-size: 1.2rem;
+    margin-bottom: 5px;
+}
+
+.works-list-info .meta {
+    font-size: 0.85rem;
+    color: var(--color-text-light);
+    margin-bottom: 5px;
+}
+
+.works-list-info p {
+    font-size: 0.9rem;
+    color: var(--color-text-light);
+    margin-bottom: 0;
+}
+
+
+/* ========================== */
+/* 6. BLOG PAGE SPECIFIC      */
+/* ========================== */
+.blog-header {
+    padding: var(--spacing-md) var(--spacing-lg);
+    border-bottom: 1px solid var(--color-border);
+    margin-bottom: var(--spacing-lg);
+}
+.blog-header h1 {
+    font-size: 2rem;
+    text-align: left;
+}
+
+.blog-list {
+    display: grid;
+    grid-template-columns: 1fr; /* 1 kolom seperti desain Figma */
+    gap: var(--spacing-md);
+    padding: 0 var(--spacing-lg);
+}
+
+.blog-list-item {
+    padding: var(--spacing-sm) 0;
+    border-bottom: 1px solid var(--color-border);
+}
+.blog-list-item:last-child {
+    border-bottom: none; /* Hilangkan border bawah untuk item terakhir */
+}
+
+.blog-list-item h3 {
+    font-size: 1.2rem;
+    margin-bottom: 5px;
+}
+
+.blog-list-item .meta {
+    font-size: 0.85rem;
+    color: var(--color-text-light);
+    margin-bottom: 5px;
+}
+
+.blog-list-item p {
+    font-size: 0.9rem;
+    color: var(--color-text-light);
+    margin-bottom: 0;
+}
+
+
+/* ========================== */
+/* 7. SINGLE BLOG PAGE SPECIFIC */
+/* ========================== */
+.article-container {
+    padding: var(--spacing-md) var(--spacing-lg);
+}
+
+.article-header {
+    text-align: left;
+    margin-bottom: var(--spacing-lg);
+    border-bottom: 1px solid var(--color-border);
+    padding-bottom: var(--spacing-md);
+}
+
+.article-header h1 {
+    font-size: 2.2rem;
+    margin-bottom: var(--spacing-sm);
+}
+
+.article-header .category-badge {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+    padding: 4px 8px;
+    border-radius: 2px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    margin-right: 10px;
+}
+
+.article-header .meta {
+    font-size: 0.9rem;
+    color: var(--color-text-light);
+    margin-bottom: var(--spacing-sm);
+}
+
+.article-header p {
+    font-size: 1rem;
+    color: var(--color-text-light);
+}
+
+.article-content img {
+    max-width: 100%;
+    height: auto;
+    margin: var(--spacing-md) 0;
+    border-radius: 4px;
+    display: block; /* Pastikan gambar menjadi blok */
+}
+
+.article-content p {
+    margin-bottom: var(--spacing-md);
+    text-align: justify;
+}
+
+.article-content h2,
+.article-content h3 {
+    margin-top: var(--spacing-lg);
+    margin-bottom: var(--spacing-sm);
+}
+
+.article-content ul,
+.article-content ol {
+    margin-left: var(--spacing-md);
+    margin-bottom: var(--spacing-md);
+}
+
+/* ========================== */
+/* 8. RESPONSIVENESS (Mobile) */
+/* ========================== */
+@media (max-width: 768px) {
+    /* GENERAL */
+    main {
+        padding: var(--spacing-md) 0; /* Padding vertikal di mobile main */
+    }
+    section {
+        padding: var(--spacing-md); /* Padding di dalam section */
+    }
+    h1 { font-size: 2rem; }
+    h2 { font-size: 1.5rem; }
+    h3 { font-size: 1.2rem; }
+
+    /* HEADER */
+    .navbar {
+        justify-content: space-between;
+    }
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        position: absolute;
+        top: 80px; /* Sesuaikan dengan tinggi header */
+        left: 0;
+        background-color: var(--color-white);
+        border-top: 1px solid var(--color-border);
+        padding-bottom: var(--spacing-sm);
+        z-index: 1000;
+        box-shadow: 0 5px 10px rgba(0,0,0,0.05);
+    }
+    .nav-links.active {
+        display: flex;
+    }
+    .nav-links li {
+        width: 100%;
+        text-align: center;
+        padding: 10px 0;
+        border-bottom: 1px solid #f1f1f1;
+    }
+    .nav-links li:last-child {
+        border-bottom: none;
+    }
+    .menu-toggle {
+        display: block;
+    }
+
+    /* HOMEPAGE */
+    .hero-section {
+        flex-direction: column; /* Stack vertically */
+        text-align: center;
+        gap: var(--spacing-md);
+    }
+    .hero-image {
+        order: -1; /* Gambar di atas konten */
+        margin-bottom: var(--spacing-sm);
+    }
+    .hero-content {
+        order: 1;
+    }
+    .hero-content h1 {
+        font-size: 1.8rem;
+    }
+    .cta-group {
+        flex-direction: column;
+        gap: var(--spacing-xs);
+    }
+    .recent-posts-grid {
+        grid-template-columns: 1fr; /* 1 kolom */
+    }
+    .post-card {
+        flex-direction: column; /* Thumbnail di atas teks */
+        text-align: center;
+        align-items: center;
+    }
+    .post-card img {
+        margin-bottom: var(--spacing-xs);
+    }
+    .featured-work-card {
+        flex-direction: column;
+        text-align: center;
+        align-items: center;
+    }
+    .featured-work-card img {
+        margin-bottom: var(--spacing-xs);
+    }
+
+    /* WORKS, BLOG, SINGLE BLOG */
+    .works-list-item,
+    .blog-list-item {
+        flex-direction: column;
+        text-align: center;
+        align-items: center;
+        padding: var(--spacing-md) 0;
+    }
+    .works-list-item img {
+        margin-bottom: var(--spacing-sm);
+    }
+    .article-container {
+        padding: var(--spacing-md);
+    }
+    .article-header {
+        padding-bottom: var(--spacing-md);
+    }
+}

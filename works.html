@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>works - Fatih</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Roboto:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+    <header class="main-header">
+        <nav class="navbar">
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="works.html" class="active">Works</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="contact.html" class="contact-btn">Contact</a></li>
+            </ul>
+            <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="featured-works-section">
+    <h2>Featured works</h2>
+    <div class="featured-works-grid">
+
+        <article class="featured-work-card">
+            <img src="assets/project 1.jpg" alt="Designing Dashboards Thumbnail">
+            <div class="featured-work-info">
+                <h3>Web Artikel</h3>
+                <p class="meta">2025 | <span class="category-meta">Article</span></p>
+                <p>Proyek ini merupakan tugas pembuatan website artikel menggunakan HTML, CSS, dan JavaScript.
+                Tujuannya adalah menampilkan daftar artikel dengan tampilan yang rapi dan mudah dibaca.
+                Dalam pengerjaannya, saya belajar mengatur tata letak menggunakan grid dan flexbox serta membuat tampilan yang responsif di berbagai perangkat.
+                Website ini juga dilengkapi dengan navigasi sederhana agar pengguna dapat berpindah antarhalaman dengan mudah.</p>
+            </div>
+        </article>
+
+        <article class="featured-work-card">
+            <img src="assets/project 2.jpg" alt="Vibrant Portraits Thumbnail">
+            <div class="featured-work-info">
+                <h3>Web Konveksi 2025</h3>
+                <p class="meta">2025 | <span class="category-meta">Web Konveksi</span></p>
+                <p>Pada proyek ini saya membuat website konveksi sederhana yang menampilkan berbagai produk pakaian.
+                Website ini berisi katalog produk, deskripsi bahan, serta fitur pemesanan melalui form online.
+                Melalui proyek ini saya memahami dasar pembuatan website promosi produk dan bagaimana menampilkan informasi agar terlihat menarik bagi pengunjung.</p>
+            </div>
+        </article>
+        
+        <article class="featured-work-card">
+            <img src="assets/project  3.jpg" alt="36 Days of Malayalam type Thumbnail">
+            <div class="featured-work-info">
+                <h3>Desain Figma</h3>
+                <p class="meta">2024 | <span class="category-meta">Desain Aplikasi Apoteker</span></p>
+                <p>Proyek ini adalah latihan pembuatan desain UI/UX aplikasi apoteker menggunakan Figma.
+                Fokus utama proyek ini adalah membuat tampilan antarmuka yang sederhana dan mudah dipahami pengguna.
+                Saya mempelajari cara mengatur layout, pemilihan warna, serta penempatan tombol agar sesuai dengan prinsip desain yang baik.</p>
+            </div>
+        </article>
+
+    </div>
+</section>
+
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-content">
+            <div class="social-links">
+                <a href="https://www.facebook.com/share/1b24kz5VfJ/"><i class="fab fa-facebook-square"></i></a>
+                <a href="https://www.instagram.com/tihhh_31?igsh=MXF0YTdvajIxd2VsOA=="><i class="fab fa-instagram"></i></a>
+                <a href="https://x.com/ft_lexxy?t=54Kl99irBdHjZut-zvlFig&s=09"><i class="fab fa-twitter"></i></a>
+                <a href="http://www.linkedin.com/in/mohammad-fatih-mubarok-a69697348"><i class="fab fa-linkedin"></i></a>
+            </div>
+            <p>Hak Cipta ©2025 Semua hak dilindungi</p>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            const navLinks = document.querySelector('.nav-links');
+            navLinks.classList.toggle('active');
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog - Fatih</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Roboto:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <header class="main-header">
+        <nav class="navbar">
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="works.html">Works</a></li>
+                <li><a href="blog.html" class="active">Blog</a></li>
+                <li><a href="contact.html" class="contact-btn">Contact</a></li>
+            </ul>
+            <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="blog-header">
+            <h1>Blog</h1>
+        </section>
+
+        <section class="blog-list">
+            <article class="blog-list-item">
+                <h3>Interaksi UI Minggu Ini</h3>
+                <p class="meta">12 Feb 2019 | <span class="category-meta">Express, Handlebars</span></p>
+                <p>Pada artikel ini, saya membahas berbagai pola interaksi antarmuka pengguna yang menarik dari beberapa proyek web. Fokusnya adalah bagaimana transisi, animasi, dan responsivitas dapat meningkatkan pengalaman pengguna.</p>
+            </article>
+
+            <article class="blog-list-item">
+                <h3>Membangun Website dengan Express dan Handlebars</h3>
+                <p class="meta">18 Mar 2019 | <span class="category-meta">Express, Handlebars</span></p>
+                <p>Tulisan ini menjelaskan langkah-langkah dalam membuat aplikasi web sederhana menggunakan Express.js dan Handlebars sebagai template engine. Cocok untuk pemula yang ingin memahami dasar-dasar Node.js.</p>
+            </article>
+
+            <article class="blog-list-item">
+                <h3>Desain Responsif: Tips dan Praktik Terbaik</h3>
+                <p class="meta">02 Apr 2019 | <span class="category-meta">Desain Web</span></p>
+                <p>Dalam era perangkat mobile, desain responsif menjadi keharusan. Artikel ini membagikan tips tentang grid fleksibel, media query, dan cara mengoptimalkan tampilan website di berbagai ukuran layar.</p>
+            </article>
+
+            <article class="blog-list-item">
+                <h3>Warna dan Emosi dalam Desain UI</h3>
+                <p class="meta">20 Mei 2019 | <span class="category-meta">Psikologi Warna</span></p>
+                <p>Warna memiliki pengaruh besar terhadap persepsi pengguna. Di sini saya membahas bagaimana pemilihan warna dapat memengaruhi suasana hati, fokus, dan keterlibatan pengguna dalam antarmuka digital.</p>
+            </article>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-content">
+            <div class="social-links">
+                <a href="https://www.facebook.com/share/1b24kz5VfJ/"><i class="fab fa-facebook-square"></i></a>
+                <a href="https://www.instagram.com/tihhh_31?igsh=MXF0YTdvajIxd2VsOA=="><i class="fab fa-instagram"></i></a>
+                <a href="https://x.com/ft_lexxy?t=54Kl99irBdHjZut-zvlFig&s=09"><i class="fab fa-twitter"></i></a>
+                <a href="http://www.linkedin.com/in/mohammad-fatih-mubarok-a69697348"><i class="fab fa-linkedin"></i></a>
+            </div>
+            <p>Copyright ©2025 All rights reserved</p>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            const navLinks = document.querySelector('.nav-links');
+            navLinks.classList.toggle('active');
+        }
+    </script>
+</body>
+</html>
